@@ -1,4 +1,4 @@
-# 🎹 PolyTrig Synthesizer
+# 🎹Modulo-rythm SYnthesizer
 
 A **polynomial-based modulo-trigonometry synthesizer** for generating lofi beats, game audio, and experimental sounds. Instead of traditional oscillators, this synthesizer uses **modulo arithmetic** and **polynomial equations** to create unique, textured sounds.
 
@@ -252,7 +252,7 @@ Contributions welcome! Areas for improvement:
 MIT License - see LICENSE file
 
 ## 🙏 Acknowledgments
-
+- Got curious from my computer science(cs220 project)
 - Inspired by bitwise synthesis techniques
 - Lofi aesthetic from vintage samplers
 - Polynomial mathematics from number theory
