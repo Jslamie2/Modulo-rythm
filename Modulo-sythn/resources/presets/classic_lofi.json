@@ -1,0 +1,22 @@
+{
+  "name": "Classic Lofi",
+  "polynomial": [
+    [
+      4,
+      4
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      2,
+      3
+    ]
+  ],
+  "characteristics": {
+    "description": "Balanced, textured, all-purpose",
+    "recommended_bpm": 85,
+    "recommended_pattern": "boom_bap"
+  }
+}

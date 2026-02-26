@@ -1,0 +1,18 @@
+{
+  "name": "Harsh Digital",
+  "polynomial": [
+    [
+      8,
+      8
+    ],
+    [
+      4,
+      9
+    ]
+  ],
+  "characteristics": {
+    "description": "Aggressive, glitchy, trap style",
+    "recommended_bpm": 100,
+    "recommended_pattern": "trap"
+  }
+}

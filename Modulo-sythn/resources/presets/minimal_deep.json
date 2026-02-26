@@ -1,0 +1,18 @@
+{
+  "name": "Minimal Deep",
+  "polynomial": [
+    [
+      3,
+      2
+    ],
+    [
+      1,
+      4
+    ]
+  ],
+  "characteristics": {
+    "description": "Deep bass, minimal texture",
+    "recommended_bpm": 70,
+    "recommended_pattern": "minimal"
+  }
+}

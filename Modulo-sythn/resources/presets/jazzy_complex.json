@@ -1,0 +1,26 @@
+{
+  "name": "Jazzy Complex",
+  "polynomial": [
+    [
+      5,
+      3
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      2,
+      5
+    ],
+    [
+      1,
+      2
+    ]
+  ],
+  "characteristics": {
+    "description": "Complex harmonics, jazz influence",
+    "recommended_bpm": 90,
+    "recommended_pattern": "jazzy"
+  }
+}
