@@ -1,9 +1,8 @@
+from graph import graph_modulo_results
+
+
 def calculate_derivative(poly):
-    derivate_computed = {
-        "computed": [], 
-        "pretty": [],
-        "poly": []     
-    }
+    derivate_computed = {"computed": [], "pretty": [], "poly": []}
     for i in range(len(poly)):
         constant = int(poly[i][0][0])
         power = int(poly[i][1])
@@ -29,11 +28,9 @@ def pretty_print_derivate(poly):
     expression = expression.replace("+ -", "- ")
     return expression
 
+
 def calculate_integral(poly):
-    integral_computed = {
-        "computed": [],    
-        "pretty": []         
-    }
+    integral_computed = {"computed": [], "pretty": []}
     for i in range(len(poly)):
         constant = int(poly[i][0][0])
         power = int(poly[i][1])
@@ -67,39 +64,66 @@ def pretty_print_integral(poly):
     return expression
 
 
-def compute_poly_modulo(value=None, poly=None,type=None):
+def compute_poly_modulo(value=None, poly=None, type_of_compute=None):
+    computed_terms = []
+    if type_of_compute == "derivative":
+        computed_terms = calculate_derivative(poly).get("computed", [])
+    elif type_of_compute == "integral":  # Fixed: removed leading space
+        computed_terms = calculate_integral(poly).get("computed", [])
+        print(computed_terms)
+    elif type_of_compute == "poly":
+        computed_terms = poly
+    sum_of_power = 0
     total = 0
     
-    computed_terms = poly.get("computed", [])
-    if type == "poly":
-        computed_terms = poly.get("poly", [])
-    
-    print(computed_terms)
-    sum_of_power = 0
-    for term in computed_terms:
-        if isinstance(term, dict):
-            coefficient = term.get("coefficient", 0)
-            power = term.get("power", 0)
+    for i in range(len(computed_terms)):
+        if type_of_compute == "poly":
+            coefficient = int(computed_terms[i][0][0])
+            power = int(computed_terms[i][1])
         else:
-            coefficient = term[0]
-            power = term[1]
-            sum_of_power+=power
+            coefficient = computed_terms[i][0]
+            power = computed_terms[i][1]
+        
+        sum_of_power += power
         total += coefficient * (value ** power)
-    remainder = total%sum_of_power
-    return {"equation_result":total, "sum_of_power":sum_of_power, "remainder": remainder}
+    
+    remainder = total % sum_of_power if sum_of_power != 0 else 0
+    return {
+        "equation_result": total,
+        "sum_of_power": sum_of_power,
+        "remainder": remainder,
+    }
+
+
+def find_modulo_polynomial(total_iteration, poly, type_of_compute):
+    results = []
+    for value in range(1, total_iteration + 1):
+        result = compute_poly_modulo(value=value, poly=poly, type_of_compute=type_of_compute)
+        results.append({
+            "value": value,
+            "equation_result": result["equation_result"],
+            "sum_of_power": result["sum_of_power"],
+            "remainder": result["remainder"]
+        })
+    
+    return results
 
 
 
-def find_modulo_polynomial(value, polynomial):
-    result 
+poly = [["2x", 2], ["4x", 3], ["2x", 3]]
 
+# value = 20
+# poly_comp = find_modulo_polynomial(total_iteration=value, poly=poly, type_of_compute="derivative")
+# for i in poly_comp:
+#     print(i["remainder"])
 
+# Generate more points to see the pattern clearly
+print("Generating 100 iterations...")
+# results = find_modulo_polynomial(100, poly, "poly")
 
+# Graph it
+# graph_modulo_results(results, title="Integral Modulo Polynomial (n=100)")
 
-poly = [["4x", 4], ["3x", 5], ["2x", 3]]
-result = calculate_derivative(poly)
-print(result)
-value = 353425
-poly_comp = compute_poly_modulo(value=value, poly=result, type="poly")
-print(poly_comp)
-
+# Compare with derivative
+results_deriv = find_modulo_polynomial(100, poly, "derivative")
+graph_modulo_results(results_deriv, title="Derivative Modulo Polynomial (n=100)")
